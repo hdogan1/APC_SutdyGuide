@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AP CSP Study Guide – Score 5 Level</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=IBM+Plex+Mono:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --card: #1a1a26;
+    --border: #2a2a3d;
+    --accent: #7c6ef2;
+    --accent2: #3ecfb2;
+    --accent3: #f26e6e;
+    --accent4: #f2b56e;
+    --text: #e8e8f0;
+    --muted: #8888aa;
+    --correct: #3ecfb2;
+    --wrong: #f26e6e;
+    --tag-bg: #1e1e30;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #1a0a3d 0%, #0a1a2d 50%, #0a2a1d 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(124,110,242,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(62,207,178,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(124,110,242,0.2);
+    border: 1px solid rgba(124,110,242,0.4);
+    color: #b8b0f8;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+  }
+  .header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 0.75rem;
+  }
+  .header h1 span { color: var(--accent); }
+  .header p {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 560px;
+    margin: 0 auto 1.5rem;
+  }
+  .score-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 40px;
+    padding: 8px 20px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .score-bar span { color: var(--text); font-weight: 500; }
+  .score-bar .dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent2);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  /* NAV */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(10,10,15,0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 12px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* MAIN LAYOUT */
+  .main { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* SECTION */
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .section-title { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 700; }
+  .section-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  /* CONTENT CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .tag-key { background: rgba(242,181,110,0.15); color: var(--accent4); }
+  .tag-exam { background: rgba(242,110,110,0.15); color: var(--accent3); }
+
+  .concept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
+  .concept-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+  }
+  .concept-item h4 {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent2);
+    margin-bottom: 4px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .concept-item p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* CODE BLOCK */
+  .code-block {
+    background: #0d0d18;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: #c0c8f0;
+    line-height: 1.8;
+    margin: 0.75rem 0;
+    overflow-x: auto;
+  }
+  .code-block .kw { color: #c792ea; }
+  .code-block .fn { color: #82aaff; }
+  .code-block .str { color: #c3e88d; }
+  .code-block .num { color: #f78c6c; }
+  .code-block .cm { color: #546e7a; font-style: italic; }
+
+  /* QUIZ STYLES */
+  .quiz-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    transition: border-color 0.2s;
+  }
+  .quiz-card.answered-correct { border-color: var(--correct); }
+  .quiz-card.answered-wrong { border-color: var(--wrong); }
+
+  .quiz-number {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.6rem;
+  }
+  .quiz-q {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+  .quiz-code {
+    background: #0d0d18;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: #c0c8f0;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+    overflow-x: auto;
+  }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 10px 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .option-btn:hover:not(:disabled) { border-color: var(--accent); color: #fff; background: rgba(124,110,242,0.1); }
+  .option-btn:disabled { cursor: default; }
+  .option-btn.correct { background: rgba(62,207,178,0.12); border-color: var(--correct); color: var(--correct); }
+  .option-btn.wrong { background: rgba(242,110,110,0.12); border-color: var(--wrong); color: var(--wrong); }
+  .option-letter {
+    background: var(--tag-bg);
+    border-radius: 4px;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .explanation {
+    margin-top: 1rem;
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+    display: none;
+  }
+  .explanation.show { display: block; }
+  .explanation.correct-exp { background: rgba(62,207,178,0.08); border: 1px solid rgba(62,207,178,0.25); color: var(--accent2); }
+  .explanation.wrong-exp { background: rgba(242,110,110,0.08); border: 1px solid rgba(242,110,110,0.25); color: #f8aaaa; }
+
+  /* PROGRESS */
+  .quiz-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .progress-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 3px;
+    transition: width 0.4s ease;
+  }
+  .progress-text { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+  /* SCORE SUMMARY */
+  .score-summary {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    padding: 2rem;
+    text-align: center;
+    margin-top: 1.5rem;
+  }
+  .score-summary.show { display: block; animation: fadeIn 0.4s ease; }
+  .score-summary h3 { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem; }
+  .score-pct { font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800; color: var(--accent2); margin: 1rem 0; }
+  .reset-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: opacity 0.2s;
+  }
+  .reset-btn:hover { opacity: 0.85; }
+
+  /* INFO BOX */
+  .info-box {
+    background: rgba(124,110,242,0.08);
+    border: 1px solid rgba(124,110,242,0.25);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    font-size: 13px;
+    color: #b8b0f8;
+    margin: 0.75rem 0;
+  }
+  .warn-box {
+    background: rgba(242,181,110,0.08);
+    border: 1px solid rgba(242,181,110,0.25);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    font-size: 13px;
+    color: var(--accent4);
+    margin: 0.75rem 0;
+  }
+
+  /* TABLE */
+  .truth-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    margin: 0.75rem 0;
+  }
+  .truth-table th {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    text-align: center;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .truth-table td {
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    text-align: center;
+    color: var(--muted);
+  }
+  .truth-table .t-val { color: var(--correct); }
+  .truth-table .f-val { color: var(--wrong); }
+
+  /* GLOSSARY */
+  .gloss-item {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .gloss-item:last-child { border-bottom: none; }
+  .gloss-term { color: var(--accent2); font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; }
+  .gloss-def { color: var(--muted); }
+
+  /* CHEAT SHEET */
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 1rem;
+  }
+  .cheat-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+  }
+  .cheat-item h4 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .cheat-item ul { list-style: none; }
+  .cheat-item li {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 2px 0;
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+  }
+  .cheat-item li::before { content: '›'; color: var(--accent2); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  @media (max-width: 600px) {
+    .gloss-item { grid-template-columns: 1fr; gap: 2px; }
+    .concept-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-badge">AP Computer Science Principles</div>
+  <h1>Score <span>5</span> Study Guide</h1>
+  <p>Complete review with interactive practice questions across all exam topics</p>
+  <div class="score-bar">
+    <div class="dot"></div>
+    <span id="global-answered">0</span> / <span id="global-total">0</span> <span>questions answered</span>
+    &nbsp;|&nbsp;
+    <span id="global-correct">0</span> <span>correct</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showSection('thinking')">Comp. Thinking</button>
+  <button class="nav-btn" onclick="showSection('algorithms')">Algorithms</button>
+  <button class="nav-btn" onclick="showSection('lists')">Lists & Functions</button>
+  <button class="nav-btn" onclick="showSection('boolean')">Boolean Logic</button>
+  <button class="nav-btn" onclick="showSection('internet')">Internet</button>
+  <button class="nav-btn" onclick="showSection('data')">Data & Security</button>
+  <button class="nav-btn" onclick="showSection('impact')">Impact</button>
+  <button class="nav-btn" onclick="showSection('create')">Create Task</button>
+  <button class="nav-btn" onclick="showSection('quiz')">Full Practice Quiz</button>
+  <button class="nav-btn" onclick="showSection('cheatsheet')">Cheat Sheet</button>
+</nav>
+
+<div class="main">
+
+<!-- ===== COMPUTATIONAL THINKING ===== -->
+<div class="section active" id="thinking">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(124,110,242,0.15);">🧠</div>
+    <div>
+      <div class="section-title">Computational Thinking</div>
+      <div class="section-sub">The four pillars of solving problems computationally</div>
+    </div>
+  </div>
+
+  <div class="concept-grid">
+    <div class="concept-item">
+      <h4>Decomposition</h4>
+      <p>Break a large, complex problem into smaller, more manageable sub-problems. Each sub-problem is easier to solve independently.</p>
+    </div>
+    <div class="concept-item">
+      <h4>Pattern Recognition</h4>
+      <p>Identify similarities, repetitions, or shared structures in problems. Patterns let you reuse solutions and write loops.</p>
+    </div>
+    <div class="concept-item">
+      <h4>Abstraction</h4>
+      <p>Hide unnecessary complexity. Functions, classes, and APIs let you use a tool without knowing how it works inside.</p>
+    </div>
+    <div class="concept-item">
+      <h4>Algorithm Design</h4>
+      <p>Create step-by-step instructions to solve the problem. Must be precise, finite, and produce correct output.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Real-World Examples</div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Understanding how CT applies in practice:</p>
+    <div class="concept-grid">
+      <div class="concept-item">
+        <h4>Decomposition Example</h4>
+        <p>Building a social media app: break into login system, feed algorithm, notifications, profile page, messaging — each developed separately.</p>
+      </div>
+      <div class="concept-item">
+        <h4>Abstraction Example</h4>
+        <p>You call <code style="color:var(--accent2);font-family:monospace">sqrt(16)</code> without knowing the math inside. The function hides that complexity.</p>
+      </div>
+      <div class="concept-item">
+        <h4>Pattern Recognition Example</h4>
+        <p>Sorting different types of data (names, numbers, dates) all follow the same compare-and-swap pattern. Write one algorithm, reuse it.</p>
+      </div>
+      <div class="concept-item">
+        <h4>Heuristics</h4>
+        <p>When an exact solution is too slow, use a "good enough" approximation. Maps use heuristics for fastest route estimates.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="warn-box">⚠️ Exam Trap: "Abstraction" does NOT mean making things vague — it means hiding unnecessary details so you can focus on higher-level logic.</div>
+
+  <!-- Mini quiz -->
+  <div class="card">
+    <div class="card-title">Practice Questions <span class="tag tag-exam">EXAM</span></div>
+
+    <div class="quiz-card" id="ct-q1">
+      <div class="quiz-number">Q1 — Computational Thinking</div>
+      <div class="quiz-q">A student is building a weather app and splits the project into: data collection, data processing, and display. This is an example of which CT pillar?</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer(this,'ct-q1','B')"><span class="option-letter">A</span> Abstraction</button>
+        <button class="option-btn" onclick="answer(this,'ct-q1','B')"><span class="option-letter">B</span> Decomposition</button>
+        <button class="option-btn" onclick="answer(this,'ct-q1','B')"><span class="option-letter">C</span> Pattern Recognition</button>
+        <button class="option-btn" onclick="answer(this,'ct-q1','B')"><span class="option-letter">D</span> Algorithm Design</button>
+      </div>
+      <div class="explanation" id="exp-ct-q1">✓ Correct! Splitting a large problem (the weather app) into smaller parts (collection, processing, display) is the definition of <strong>Decomposition</strong>.</div>
+    </div>
+
+    <div class="quiz-card" id="ct-q2">
+      <div class="quiz-number">Q2 — Abstraction</div>
+      <div class="quiz-q">Which of the following is the BEST example of abstraction in programming?</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer(this,'ct-q2','C')"><span class="option-letter">A</span> Writing a loop that runs 10 times</button>
+        <button class="option-btn" onclick="answer(this,'ct-q2','C')"><span class="option-letter">B</span> Breaking a problem into 3 smaller problems</button>
+        <button class="option-btn" onclick="answer(this,'ct-q2','C')"><span class="option-letter">C</span> Using a <code>sortList()</code> function without knowing its internal code</button>
+        <button class="option-btn" onclick="answer(this,'ct-q2','C')"><span class="option-letter">D</span> Noticing the same bug appears in two different programs</button>
+      </div>
+      <div class="explanation" id="exp-ct-q2">✓ Correct! Using <code>sortList()</code> without knowing how it works internally is abstraction — you benefit from the behavior without needing the details.</div>
+    </div>
+
+    <div class="quiz-card" id="ct-q3">
+      <div class="quiz-number">Q3 — Heuristics</div>
+      <div class="quiz-q">A navigation app finds a "good enough" route in milliseconds rather than the mathematically perfect route which would take minutes to compute. This is called:</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer(this,'ct-q3','A')"><span class="option-letter">A</span> A heuristic approach</button>
+        <button class="option-btn" onclick="answer(this,'ct-q3','A')"><span class="option-letter">B</span> An undecidable problem</button>
+        <button class="option-btn" onclick="answer(this,'ct-q3','A')"><span class="option-letter">C</span> Lossless compression</button>
+        <button class="option-btn" onclick="answer(this,'ct-q3','A')"><span class="option-letter">D</span> Fault tolerance</button>
+      </div>
+      <div class="explanation" id="exp-ct-q3">✓ Correct! Heuristics trade guaranteed optimality for speed, giving a "good enough" answer when the perfect answer is computationally expensive.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ALGORITHMS ===== -->
+<div class="section" id="algorithms">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(62,207,178,0.15);">⚙️</div>
+    <div>
+      <div class="section-title">Algorithms & Control Structures</div>
+      <div class="section-sub">Sequencing, selection, iteration — the building blocks of all programs</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Algorithm Requirements <span class="tag tag-key">KEY</span></div>
+    <div class="concept-grid">
+      <div class="concept-item"><h4>Precise</h4><p>Each step must have exactly one clear meaning. No ambiguity allowed.</p></div>
+      <div class="concept-item"><h4>Finite</h4><p>Must eventually stop. Infinite loops violate this — a correct algorithm always terminates.</p></div>
+      <div class="concept-item"><h4>Unambiguous</h4><p>Every possible input must have a defined behavior. Edge cases matter!</p></div>
+      <div class="concept-item"><h4>Correct</h4><p>Produces the right output for ALL valid inputs, not just the examples you tested.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Control Structures — Side-by-Side</div>
+    <div class="concept-grid">
+      <div class="concept-item">
+        <h4>IF / ELSE (Selection)</h4>
+        <div class="code-block"><span class="kw">IF</span> (score &gt;= 90) {<br>&nbsp;&nbsp;<span class="fn">DISPLAY</span>(<span class="str">"A"</span>)<br>} <span class="kw">ELSE IF</span> (score &gt;= 80) {<br>&nbsp;&nbsp;<span class="fn">DISPLAY</span>(<span class="str">"B"</span>)<br>} <span class="kw">ELSE</span> {<br>&nbsp;&nbsp;<span class="fn">DISPLAY</span>(<span class="str">"F"</span>)<br>}</div>
+      </div>
+      <div class="concept-item">
+        <h4>FOR Loop (Count-Controlled)</h4>
+        <div class="code-block"><span class="kw">FOR EACH</span> item <span class="kw">IN</span> myList {<br>&nbsp;&nbsp;<span class="fn">DISPLAY</span>(item)<br>}<br><br><span class="cm">// Runs once per item</span></div>
+      </div>
+      <div class="concept-item">
+        <h4>WHILE Loop (Condition-Controlled)</h4>
+        <div class="code-block">count ← <span class="num">1</span><br><span class="kw">WHILE</span> (count &lt;= <span class="num">5</span>) {<br>&nbsp;&nbsp;<span class="fn">DISPLAY</span>(count)<br>&nbsp;&nbsp;count ← count + <span class="num">1</span><br>}</div>
+      </div>
+      <div class="concept-item">
+        <h4>Infinite Loop (Bug!)</h4>
+        <div class="code-block">count ← <span class="num">1</span><br><span class="kw">WHILE</span> (count &gt; <span class="num">0</span>) {<br>&nbsp;&nbsp;<span class="fn">DISPLAY</span>(count)<br>&nbsp;&nbsp;<span class="cm">// count never changes!</span><br>}<br><span class="cm">// Runs forever ⚠️</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Trace This Code <span class="tag tag-exam">EXAM</span></div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Practice tracing line-by-line — this is one of the most tested skills:</p>
+    <div class="code-block">
+x ← <span class="num">3</span><br>
+y ← <span class="num">7</span><br>
+<span class="kw">IF</span> (x &lt; y) {<br>
+&nbsp;&nbsp;x ← x + <span class="num">2</span><br>
+} <span class="kw">ELSE</span> {<br>
+&nbsp;&nbsp;y ← y - <span class="num">1</span><br>
+}<br>
+<span class="fn">DISPLAY</span>(x + y)   <span class="cm">// What is output?</span>
+    </div>
+    <div class="info-box">Step-by-step: x=3, y=7 → 3 &lt; 7 is TRUE → x becomes 3+2=5 → DISPLAY(5+7) → Output: <strong>12</strong></div>
+  </div>
+
+  <div class="warn-box">⚠️ Off-by-One Errors: A loop that says <code>i &lt;= 5</code> runs 5 times (1,2,3,4,5). A loop that says <code>i &lt; 5</code> runs 4 times (1,2,3,4). Know the difference!</div>
+
+  <div class="card">
+    <div class="card-title">Practice Questions <span class="tag tag-exam">EXAM</span></div>
+
+    <div class="quiz-card" id="alg-q1">
+      <div class="quiz-number">Q1 — Tracing</div>
+      <div class="quiz-q">What does this code display?</div>
+      <div class="quiz-code">total ← 0<br>i ← 1<br>WHILE (i &lt;= 4) {<br>  total ← total + i<br>  i ← i + 1<br>}<br>DISPLAY(total)</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer(this,'alg-q1','C')"><span class="option-letter">A</span> 6</button>
+        <button class="option-btn" onclick="answer(this,'alg-q1','C')"><span class="option-letter">B</span> 9</button>
+        <button class="option-btn" onclick="answer(this,'alg-q1','C')"><span class="option-letter">C</span> 10</button>
+        <button class="option-btn" onclick="answer(this,'alg-q1','C')"><span class="option-letter">D</span> 4</button>
+      </div>
+      <div class="explanation" id="exp-alg-q1">✓ Correct! Trace: i=1→total=1, i=2→total=3, i=3→total=6, i=4→total=10, i=5 stops. Output: 10 (this is 1+2+3+4).</div>
+    </div>
+
+    <div class="quiz-card" id="alg-q2">
+      <div class="quiz-number">Q2 — Infinite Loop</div>
+      <div class="quiz-q">Which of the following will cause an infinite loop?</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer(this,'alg-q2','D')"><span class="option-letter">A</span> <code>WHILE (x > 0) { x ← x - 1 }</code> starting with x = 5</button>
+        <button class="option-btn" onclick="answer(this,'alg-q2','D')"><span class="option-letter">B</span> <code>FOR EACH item IN myList { DISPLAY(item) }</code></button>
+        <button class="option-btn" onclick="answer(this,'alg-q2','D')"><span class="option-letter">C</span> <code>WHILE (x ≠ 0) { x ← x - 2 }</code> starting with x = 6</button>
+        <button class="option-btn" onclick="answer(this,'alg-q2','D')"><span class="option-letter">D</span> <code>WHILE (x > 0) { x ← x + 1 }</code> starting with x = 1</button>
+      </div>
+      <div class="explanation" id="exp-alg-q2">✓ Correct! Option D: x starts at 1 (positive), and each iteration makes x larger. The condition x > 0 is ALWAYS true → infinite loop. Option C is tricky but works: 6→4→2→0, stops at 0.</div>
+    </div>
+
+    <div class="quiz-card" id="alg-q3">
+      <div class="quiz-number">Q3 — Selection</div>
+      <div class="quiz-q">A student writes code to give a grade. If score is 75, what is displayed?</div>
+      <div class="quiz-code">IF (score >= 90) {<br>  DISPLAY("A")<br>} ELSE IF (score >= 80) {<br>  DISPLAY("B")<br>} ELSE IF (score >= 70) {<br>  DISPLAY("C")<br>} ELSE {<br>  DISPLAY("F")<br>}</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer(this,'alg-q3','C')"><span class="option-letter">A</span> A</button>
+        <button class="option-btn" onclick="answer(this,'alg-q3','C')"><span class="option-letter">B</span> B</button>
+        <button class="option-btn" onclick="answer(this,'alg-q3','C')"><span class="option-letter">C</span> C</button>
+        <button class="option-btn" onclick="answer(this,'alg-q3','C')"><span class="option-letter">D</span> F</button>
+      </div>
+      <div class="explanation" id="exp-alg-q3">✓ Correct! 75 ≥ 90? No. 75 ≥ 80? No. 75 ≥ 70? Yes! → Displays "C".</div>
+    </div>
+
+    <div class="quiz-card" id="alg-q4">
+      <div class="quiz-number">Q4 — Algorithm Correctness</div>
+      <div class="quiz-q">Which property is REQUIRED for an algorithm to be correct?</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer(this,'alg-q4','B')"><span class="option-letter">A</span> It must run in less than 1 second</button>
+        <button class="option-btn" onclick="answer(this,'alg-q4','B')"><span class="option-letter">B</span> It must produce correct output for ALL valid inputs</button>
+        <button class="option-btn" onclick="answer(this,'alg-q4','B')"><span class="option-letter">C</span> It must use at least one loop</button>
+        <button class="option-btn" onclick="answer(this,'alg-q4','B')"><span class="option-letter">D</span> It must work correctly on the test cases the programmer tried</button>
+      </div>
+      <div class="explanation" id="exp-alg-q4">✓ Correct! An algorithm must produce the right output for ALL valid inputs — not just the test cases you tried. Option D is a common exam trap.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LISTS & FUNCTIONS ===== -->
+<div class="section" id="lists">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(242,181,110,0.15);">📦</div>
+    <div>
+      <div class="section-title">Lists & Functions (Procedures)</div>
+      <div class="section-sub">Storing collections of data and writing reusable code</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">List Operations <span class="tag tag-key">KEY</span></div>
+    <div class="code-block">
+myList ← [<span class="str">"apple"</span>, <span class="str">"banana"</span>, <span class="str">"cherry"</span>]   <span class="cm">// Index 1, 2, 3 (AP uses 1-based!)</span><br>
+<br>
+myList[<span class="num">1</span>]             <span class="cm">// → "apple"  (first element)</span><br>
+myList[<span class="num">3</span>]             <span class="cm">// → "cherry" (last element)</span><br>
+LENGTH(myList)       <span class="cm">// → 3</span><br>
+APPEND(myList, <span class="str">"date"</span>)  <span class="cm">// → ["apple","banana","cherry","date"]</span><br>
+INSERT(myList, <span class="num">2</span>, <span class="str">"fig"</span>) <span class="cm">// → ["apple","fig","banana","cherry"]</span><br>
+REMOVE(myList, <span class="num">1</span>)    <span class="cm">// → removes "apple"</span>
+    </div>
+    <div class="warn-box">⚠️ AP CSP uses 1-based indexing! The first element is index 1, NOT 0. This trips up many students who know Python or Java.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Traversing a List</div>
+    <div class="code-block">
+scores ← [<span class="num">85</span>, <span class="num">92</span>, <span class="num">78</span>, <span class="num">95</span>, <span class="num">88</span>]<br>
+total ← <span class="num">0</span><br>
+<span class="kw">FOR EACH</span> score <span class="kw">IN</span> scores {<br>
+&nbsp;&nbsp;total ← total + score<br>
+}<br>
+average ← total / LENGTH(scores)<br>
+<span class="fn">DISPLAY</span>(average)    <span class="cm">// → 87.6</span>
+    </div>
+    <div class="info-box">Pattern: "Sum all items" = initialize a variable to 0, loop through the list adding each element, divide by LENGTH for the average.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Functions (Procedures) <span class="tag tag-key">KEY</span></div>
+    <div class="concept-grid">
+      <div class="concept-item">
+        <h4>RETURN vs DISPLAY</h4>
+        <p><code>RETURN</code> sends a value back to the caller (can be used in calculations). <code>DISPLAY</code> just prints to screen — the value is lost!</p>
+      </div>
+      <div class="concept-item">
+        <h4>Parameters</h4>
+        <p>Variables in the procedure definition that receive values from the caller. Different each time the function is called.</p>
+      </div>
+      <div class="concept-item">
+        <h4>Why Use Functions?</h4>
+        <p>Avoid repeating code. Fix a bug in one place. Makes code readable. Enables abstraction.</p>
+      </div>
+      <div class="concept-item">
+        <h4>Scope</h4>
+        <p>Variables defined inside a procedure only exist inside it. Local variables can't be accessed from outside.</p>
+      </div>
+    </div>
+    <div class="code-block">
+<span class="kw">PROCEDURE</span> <span class="fn">getMax</span>(a, b) {       <span class="cm">// a and b are parameters</span><br>
+&nbsp;&nbsp;<span class="kw">IF</span> (a &gt; b) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">RETURN</span> a<br>
+&nbsp;&nbsp;} <span class="kw">ELSE</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">RETURN</span> b<br>
+&nbsp;&nbsp;}<br>
+}<br>
+<br>
+result ← <span class="fn">getMax</span>(<span class="num">10</span>, <span class="num">25</span>)   <span class="cm">// result = 25</span><br>
+<span class="fn">DISPLAY</span>(result + <span class="num">5</span>)         <span class="cm">// → 30 (can do math with RETURN value)</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Practice Questions <span class="tag tag-exam">EXAM</span></div>
+
+    <div class="quiz-card" id="lst-q1">
+      <div class="quiz-number">Q1 — List Indexing</div>
+      <div class="quiz-q">Given <code>nums ← [10, 20, 30, 40, 50]</code>, what does <code>DISPLAY(nums[3])</code> output? (AP 1-based indexing)</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer(this,'lst-q1','C')"><span class="option-letter">A</span> 20</button>
+        <button class="option-btn" onclick="answer(this,'lst-q1','C')"><span class="option-letter">B</span> 40</button>
+        <button class="option-btn" onclick="answer(this,'lst-q1','C')"><span class="option-letter">C</span> 30</button>
+        <button class="option-btn" onclick="answer(this,'lst-q1','C')"><span class="option-letter">D</span> Error</button>
+      </div>
+      <div class="explanation" id="exp-lst-q1">✓ Correct! AP CSP uses 1-based indexing: index 1→10, index 2→20, index 3→30. Answer: 30. (In Python, index 2 would give 30, but AP CSP uses 1-based!)</div>
+    </div>
+
+    <div class="quiz-card" id="lst-q2">
+      <div class="quiz-number">Q2 — RETURN vs DISPLAY</div>
+      <div class="quiz-q">A procedure uses <code>DISPLAY(result)</code> instead of <code>RETURN result</code>. What is the consequence?</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer(this,'lst-q2','B')"><span class="option-letter">A</span> The program crashes</button>
+        <button class="option-btn" onclick="answer(this,'lst-q2','B')"><span class="option-letter">B</span> The caller cannot use the value in further calculations</button>
+        <button class="option-btn" onclick="answer(this,'lst-q2','B')"><span class="option-letter">C</span> The procedure runs twice</button>
+        <button class="option-btn" onclick="answer(this,'lst-q2','B')"><span class="option-letter">D</span> Nothing, DISPLAY and RETURN work the same way</button>
+      </div>
+      <div class="explanation" id="exp-lst-q2">✓ Correct! DISPLAY only prints to screen. RETURN sends the value back so the caller can use it (e.g., store it in a variable or use it in math). DISPLAY and RETURN are NOT the same!</div>
+    </div>
+
+    <div class="quiz-card" id="lst-q3">
+      <div class="quiz-number">Q3 — List Traversal</div>
+      <div class="quiz-q">What does this code display?</div>
+      <div class="quiz-code">data ← [2, 4, 6, 8]<br>result ← 1<br>FOR EACH n IN data {<br>  result ← result * n<br>}<br>DISPLAY(result)</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer(this,'lst-q3','D')"><span class="option-letter">A</span> 20</button>
+        <button class="option-btn" onclick="answer(this,'lst-q3','D')"><span class="option-letter">B</span> 384</button>
+        <button class="option-btn" onclick="answer(this,'lst-q3','D')"><span class="option-letter">C</span> 20</button>
+        <button class="option-btn" onclick="answer(this,'lst-q3','D')"><span class="option-letter">D</span> 384</button>
+      </div>
+      <div class="explanation" id="exp-lst-q3">✓ Correct! Trace: result=1, ×2=2, ×4=8, ×6=48, ×8=384. This computes the product of all elements.</div>
+    </div>
+
+    <div class="quiz-card" id="lst-q4">
+      <div class="quiz-number">Q4 — Counting Items</div>
+      <div class="quiz-q">What does this code display given <code>temps ← [72, 85, 91, 68, 88, 95]</code>?</div>
+      <div class="quiz-code">count ← 0<br>FOR EACH t IN temps {<br>  IF (t >= 90) {<br>    count ← count + 1<br>  }<br>}<br>DISPLAY(count)</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer(this,'lst-q4','B')"><span class="option-letter">A</span> 1</button>
+        <button class="option-btn" onclick="answer(this,'lst-q4','B')"><span class="option-letter">B</span> 2</button>
+        <button class="option-btn" onclick="answer(this,'lst-q4','B')"><span class="option-letter">C</span> 3</button>
+        <button class="option-btn" onclick="answer(this,'lst-q4','B')"><span class="option-letter">D</span> 4</button>
+      </div>
+      <div class="explanation" id="exp-lst-q4">✓ Correct! Values ≥ 90: 91 and 95. Count = 2. (85 and 88 do NOT qualify.)</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== BOOLEAN LOGIC ===== -->
+<div class="section" id="boolean">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(242,110,110,0.15);">⚡</div>
+    <div>
+      <div class="section-title">Boolean Logic</div>
+      <div class="section-sub">AND, OR, NOT — the foundation of all decisions in computing</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Truth Tables <span class="tag tag-key">KEY</span></div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Memorize these — they appear directly on the exam:</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;">
+      <div>
+        <p style="font-size:12px;color:var(--accent);font-family:monospace;margin-bottom:6px;font-weight:600;">AND (both must be TRUE)</p>
+        <table class="truth-table">
+          <tr><th>A</th><th>B</th><th>A AND B</th></tr>
+          <tr><td class="t-val">T</td><td class="t-val">T</td><td class="t-val">T</td></tr>
+          <tr><td class="t-val">T</td><td class="f-val">F</td><td class="f-val">F</td></tr>
+          <tr><td class="f-val">F</td><td class="t-val">T</td><td class="f-val">F</td></tr>
+          <tr><td class="f-val">F</td><td class="f-val">F</td><td class="f-val">F</td></tr>
+        </table>
+      </div>
+      <div>
+        <p style="font-size:12px;color:var(--accent);font-family:monospace;margin-bottom:6px;font-weight:600;">OR (at least one TRUE)</p>
+        <table class="truth-table">
+          <tr><th>A</th><th>B</th><th>A OR B</th></tr>
+          <tr><td class="t-val">T</td><td class="t-val">T</td><td class="t-val">T</td></tr>
+          <tr><td class="t-val">T</td><td class="f-val">F</td><td class="t-val">T</td></tr>
+          <tr><td class="f-val">F</td><td class="t-val">T</td><td class="t-val">T</td></tr>
+          <tr><td class="f-val">F</td><td class="f-val">F</td><td class="f-val">F</td></tr>
+        </table>
+      </div>
+      <div>
+        <p style="font-size:12px;color:var(--accent);font-family:monospace;margin-bottom:6px;font-weight:600;">NOT (flips the value)</p>
+        <table class="truth-table">
+          <tr><th>A</th><th>NOT A</th></tr>
+          <tr><td class="t-val">T</td><td class="f-val">F</td></tr>
+          <tr><td class="f-val">F</td><td class="t-val">T</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="info-box" style="margin-top:12px;">Memory trick: AND is strict (both needed). OR is generous (one is enough). NOT flips everything.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">De Morgan's Laws <span class="tag tag-key">KEY</span></div>
+    <div class="code-block">
+NOT (A AND B)  =  (NOT A) OR  (NOT B)<br>
+NOT (A OR  B)  =  (NOT A) AND (NOT B)<br>
+<br>
+<span class="cm">// Example: "Not (raining AND cold)" = "Not raining OR Not cold"</span>
+    </div>
+    <div class="info-box">De Morgan's appears directly on the AP exam. When you negate an AND, it becomes OR, and vice versa.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Practice Questions <span class="tag tag-exam">EXAM</span></div>
+
+    <div class="quiz-card" id="bool-q1">
+      <div class="quiz-number">Q1 — Boolean Evaluation</div>
+      <div class="quiz-q">Given <code>x = 5</code> and <code>y = 10</code>, what is the result of <code>(x > 3) AND (y < 8)</code>?</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer(this,'bool-q1','B')"><span class="option-letter">A</span> TRUE</button>
+        <button class="option-btn" onclick="answer(this,'bool-q1','B')"><span class="option-letter">B</span> FALSE</button>
+        <button class="option-btn" onclick="answer(this,'bool-q1','B')"><span class="option-letter">C</span> Error</button>
+        <button class="option-btn" onclick="answer(this,'bool-q1','B')"><span class="option-letter">D</span> 5</button>
+      </div>
+      <div class="explanation" id="exp-bool-q1">✓ Correct! x > 3 → 5 > 3 → TRUE. y < 8 → 10 < 8 → FALSE. TRUE AND FALSE → FALSE. (AND requires BOTH to be true.)</div>
+    </div>
+
+    <div class="quiz-card" id="bool-q2">
+      <div class="quiz-number">Q2 — De Morgan's Law</div>
+      <div class="quiz-q">Which expression is equivalent to <code>NOT (isRaining OR isCold)</code>?</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer(this,'bool-q2','C')"><span class="option-letter">A</span> NOT isRaining OR NOT isCold</button>
+        <button class="option-btn" onclick="answer(this,'bool-q2','C')"><span class="option-letter">B</span> isRaining AND isCold</button>
+        <button class="option-btn" onclick="answer(this,'bool-q2','C')"><span class="option-letter">C</span> NOT isRaining AND NOT isCold</button>
+        <button class="option-btn" onclick="answer(this,'bool-q2','C')"><span class="option-letter">D</span> NOT isRaining OR isCold</button>
+      </div>
+      <div class="explanation" id="exp-bool-q2">✓ Correct! De Morgan's: NOT (A OR B) = (NOT A) AND (NOT B). So NOT (isRaining OR isCold) = NOT isRaining AND NOT isCold.</div>
+    </div>
+
+    <div class="quiz-card" id="bool-q3">
+      <div class="quiz-number">Q3 — Complex Boolean</div>
+      <div class="quiz-q">A door unlocks if the user has a key OR enters the correct code AND it's between 9am–5pm. Given: hasKey=FALSE, correctCode=TRUE, businessHours=TRUE, what happens?</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer(this,'bool-q3','A')"><span class="option-letter">A</span> Door unlocks</button>
+        <button class="option-btn" onclick="answer(this,'bool-q3','A')"><span class="option-letter">B</span> Door stays locked</button>
+        <button class="option-btn" onclick="answer(this,'bool-q3','A')"><span class="option-letter">C</span> Cannot determine</button>
+        <button class="option-btn" onclick="answer(this,'bool-q3','A')"><span class="option-letter">D</span> Error in logic</button>
+      </div>
+      <div class="explanation" id="exp-bool-q3">✓ Correct! Evaluate right side first: correctCode AND businessHours = TRUE AND TRUE = TRUE. Then: hasKey OR TRUE = FALSE OR TRUE = TRUE. Door unlocks!</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== INTERNET ===== -->
+<div class="section" id="internet">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(62,207,178,0.15);">🌐</div>
+    <div>
+      <div class="section-title">The Internet</div>
+      <div class="section-sub">Packets, protocols, DNS, and fault tolerance</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">How Data Travels <span class="tag tag-key">KEY</span></div>
+    <div class="concept-grid">
+      <div class="concept-item"><h4>Packets</h4><p>Data is broken into small packets before transmission. Each packet travels independently and may take different routes. Reassembled at destination.</p></div>
+      <div class="concept-item"><h4>IP Address</h4><p>Unique numerical address for every device on the internet (e.g., 192.168.1.1). Like a mailing address for computers.</p></div>
+      <div class="concept-item"><h4>DNS</h4><p>Domain Name System converts human-readable names (google.com) into IP addresses. Like a phone book for the internet.</p></div>
+      <div class="concept-item"><h4>Bandwidth</h4><p>Maximum amount of data that can be transmitted per second. Higher bandwidth = faster data transfer.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Protocols <span class="tag tag-key">KEY</span></div>
+    <div class="concept-grid">
+      <div class="concept-item"><h4>TCP/IP</h4><p>Transmission Control Protocol / Internet Protocol. Ensures packets arrive and are reassembled correctly. Reliable.</p></div>
+      <div class="concept-item"><h4>HTTP/HTTPS</h4><p>Protocol for web pages. HTTPS adds encryption (SSL/TLS) for security. Look for the padlock icon!</p></div>
+      <div class="concept-item"><h4>Fault Tolerance</h4><p>If one path fails, packets reroute through another path. The internet is designed to survive damage — no single point of failure.</p></div>
+      <div class="concept-item"><h4>Redundancy</h4><p>Multiple paths and servers mean no single failure takes down the network. Critical for reliability.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Practice Questions <span class="tag tag-exam">EXAM</span></div>
+
+    <div class="quiz-card" id="net-q1">
+      <div class="quiz-number">Q1 — Packets</div>
+      <div class="quiz-q">When you send a large file over the internet, it is broken into packets. Why might different packets take different routes to reach the destination?</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer(this,'net-q1','C')"><span class="option-letter">A</span> To make the transfer faster by using bigger packets</button>
+        <button class="option-btn" onclick="answer(this,'net-q1','C')"><span class="option-letter">B</span> Because packets are numbered and must arrive in order</button>
+        <button class="option-btn" onclick="answer(this,'net-q1','C')"><span class="option-letter">C</span> For fault tolerance — if one path is blocked or congested, packets find another route</button>
+        <button class="option-btn" onclick="answer(this,'net-q1','C')"><span class="option-letter">D</span> Because the DNS does not know which route to use</button>
+      </div>
+      <div class="explanation" id="exp-net-q1">✓ Correct! The internet uses packet switching with multiple paths. If a router is down or congested, packets are rerouted. This is fault tolerance in action.</div>
+    </div>
+
+    <div class="quiz-card" id="net-q2">
+      <div class="quiz-number">Q2 — DNS</div>
+      <div class="quiz-q">What is the primary role of the Domain Name System (DNS)?</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer(this,'net-q2','B')"><span class="option-letter">A</span> Encrypt website traffic to protect privacy</button>
+        <button class="option-btn" onclick="answer(this,'net-q2','B')"><span class="option-letter">B</span> Translate domain names (like school.edu) into IP addresses</button>
+        <button class="option-btn" onclick="answer(this,'net-q2','B')"><span class="option-letter">C</span> Determine which packets arrive first</button>
+        <button class="option-btn" onclick="answer(this,'net-q2','B')"><span class="option-letter">D</span> Store all data transmitted on the internet</button>
+      </div>
+      <div class="explanation" id="exp-net-q2">✓ Correct! DNS is the internet's "phone book." Humans type domain names; computers use IP addresses. DNS bridges that gap.</div>
+    </div>
+
+    <div class="quiz-card" id="net-q3">
+      <div class="quiz-number">Q3 — Fault Tolerance</div>
+      <div class="quiz-q">The internet is described as "fault tolerant." Which scenario best demonstrates this property?</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer(this,'net-q3','D')"><span class="option-letter">A</span> A website loads in 0.2 seconds instead of 2 seconds</button>
+        <button class="option-btn" onclick="answer(this,'net-q3','D')"><span class="option-letter">B</span> Encrypted data cannot be read by hackers</button>
+        <button class="option-btn" onclick="answer(this,'net-q3','D')"><span class="option-letter">C</span> A web server stores multiple copies of the same file</button>
+        <button class="option-btn" onclick="answer(this,'net-q3','D')"><span class="option-letter">D</span> When a router fails, data is automatically rerouted through other paths</button>
+      </div>
+      <div class="explanation" id="exp-net-q3">✓ Correct! Fault tolerance means the system continues to work even when parts fail. Automatic rerouting when a router goes down is the textbook example.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DATA & SECURITY ===== -->
+<div class="section" id="data">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(242,181,110,0.15);">🔒</div>
+    <div>
+      <div class="section-title">Data, Storage & Cybersecurity</div>
+      <div class="section-sub">Binary, compression, encryption, and digital threats</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Data Representation <span class="tag tag-key">KEY</span></div>
+    <div class="concept-grid">
+      <div class="concept-item"><h4>Binary (Base-2)</h4><p>All data is stored as 0s and 1s. 1 bit = one 0 or 1. 8 bits = 1 byte. More bits = more possible values (2ⁿ possibilities with n bits).</p></div>
+      <div class="concept-item"><h4>Overflow Error</h4><p>When a number is too large for the allocated bits. A 3-bit number can only store 0–7. Adding 1 to 7 causes overflow.</p></div>
+      <div class="concept-item"><h4>Images = Pixels</h4><p>Each pixel is stored as binary color values (RGB). More pixels = higher resolution = larger file size.</p></div>
+      <div class="concept-item"><h4>Sound = Samples</h4><p>Sound waves are sampled (measured) many times per second (e.g., 44,100 Hz for CD quality). Each sample stored as a binary number.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Compression <span class="tag tag-key">KEY</span></div>
+    <div class="concept-grid">
+      <div class="concept-item">
+        <h4>Lossless Compression</h4>
+        <p>All original data is preserved. Perfect reconstruction is possible. Examples: ZIP, PNG, FLAC. Good for text, code, documents.</p>
+      </div>
+      <div class="concept-item">
+        <h4>Lossy Compression</h4>
+        <p>Some data is permanently discarded. Cannot fully restore original. Examples: JPEG, MP3, MP4. Good for media where small quality loss is acceptable.</p>
+      </div>
+    </div>
+    <div class="warn-box">⚠️ Exam Trap: JPEG is lossy (removes data). PNG is lossless (keeps all data). MP3 is lossy. FLAC is lossless. These exact examples appear on the exam.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Cybersecurity Threats & Defenses</div>
+    <div class="concept-grid">
+      <div class="concept-item"><h4>Malware</h4><p>Malicious software designed to damage or disrupt systems. Includes viruses (self-replicating), worms, ransomware, spyware.</p></div>
+      <div class="concept-item"><h4>Phishing</h4><p>Tricking users into revealing passwords or personal info by disguising as a trustworthy entity (fake emails, fake websites).</p></div>
+      <div class="concept-item"><h4>Encryption</h4><p>Scrambles data so only authorized parties can read it. Public key encryption: anyone can encrypt, only the private key holder can decrypt.</p></div>
+      <div class="concept-item"><h4>Firewalls</h4><p>Filter incoming/outgoing network traffic based on rules. Block suspicious connections before they reach your device.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Data Analysis Concepts</div>
+    <div class="concept-grid">
+      <div class="concept-item"><h4>Correlation</h4><p>Two variables move together. Does NOT prove one causes the other. "Ice cream sales and drowning rates both rise in summer" — same cause (heat), not causal.</p></div>
+      <div class="concept-item"><h4>Bias in Data</h4><p>Surveys or datasets that don't represent all groups lead to biased conclusions. A sample from only one city isn't representative of the country.</p></div>
+      <div class="concept-item"><h4>Metadata</h4><p>Data about data. A photo's metadata includes location, time taken, camera model — even if the image content is private.</p></div>
+      <div class="concept-item"><h4>Cleaning Data</h4><p>Removing duplicates, fixing errors, handling missing values before analysis. Garbage in = garbage out.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Practice Questions <span class="tag tag-exam">EXAM</span></div>
+
+    <div class="quiz-card" id="dat-q1">
+      <div class="quiz-number">Q1 — Compression</div>
+      <div class="quiz-q">A photographer is archiving precious family photos digitally. Which compression format should they use to ensure NO image quality is lost?</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer(this,'dat-q1','C')"><span class="option-letter">A</span> JPEG — highest quality available</button>
+        <button class="option-btn" onclick="answer(this,'dat-q1','C')"><span class="option-letter">B</span> MP3 — best for image compression</button>
+        <button class="option-btn" onclick="answer(this,'dat-q1','C')"><span class="option-letter">C</span> PNG — lossless compression preserves all data</button>
+        <button class="option-btn" onclick="answer(this,'dat-q1','C')"><span class="option-letter">D</span> MP4 — designed for high quality</button>
+      </div>
+      <div class="explanation" id="exp-dat-q1">✓ Correct! PNG uses lossless compression — all original pixel data is preserved. JPEG is lossy and permanently removes data each time it's saved.</div>
+    </div>
+
+    <div class="quiz-card" id="dat-q2">
+      <div class="quiz-number">Q2 — Correlation vs. Causation</div>
+      <div class="quiz-q">A study finds that cities with more libraries have lower crime rates. What is the most accurate interpretation?</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer(this,'dat-q2','B')"><span class="option-letter">A</span> Libraries cause lower crime rates — build more libraries immediately</button>
+        <button class="option-btn" onclick="answer(this,'dat-q2','B')"><span class="option-letter">B</span> There is a correlation, but it does not prove libraries reduce crime</button>
+        <button class="option-btn" onclick="answer(this,'dat-q2','B')"><span class="option-letter">C</span> The data must be wrong since libraries don't affect crime</button>
+        <button class="option-btn" onclick="answer(this,'dat-q2','B')"><span class="option-letter">D</span> Correlation and causation mean the same thing in data science</button>
+      </div>
+      <div class="explanation" id="exp-dat-q2">✓ Correct! Correlation does NOT imply causation. Both libraries and low crime might be caused by a third factor (e.g., wealthier communities). The study shows a correlation, not proof of a causal relationship.</div>
+    </div>
+
+    <div class="quiz-card" id="dat-q3">
+      <div class="quiz-number">Q3 — Encryption</div>
+      <div class="quiz-q">In public key encryption, what can ANYONE do with someone's public key?</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer(this,'dat-q3','A')"><span class="option-letter">A</span> Encrypt messages to send to that person</button>
+        <button class="option-btn" onclick="answer(this,'dat-q3','A')"><span class="option-letter">B</span> Decrypt any message sent to that person</button>
+        <button class="option-btn" onclick="answer(this,'dat-q3','A')"><span class="option-letter">C</span> Access that person's private key</button>
+        <button class="option-btn" onclick="answer(this,'dat-q3','A')"><span class="option-letter">D</span> Create a firewall around the network</button>
+      </div>
+      <div class="explanation" id="exp-dat-q3">✓ Correct! The public key is shared with everyone and is used to ENCRYPT messages. Only the private key (kept secret by the owner) can DECRYPT them. This is the entire point of asymmetric encryption.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== IMPACT ===== -->
+<div class="section" id="impact">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(62,207,178,0.15);">🌍</div>
+    <div>
+      <div class="section-title">Impact of Computing</div>
+      <div class="section-sub">Ethics, society, privacy, and the digital divide</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Positive & Negative Impacts</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="concept-item">
+        <h4 style="color:var(--correct)">Positive Impacts</h4>
+        <p>Global communication, medical breakthroughs, automation of dangerous jobs, access to education, economic growth, scientific collaboration</p>
+      </div>
+      <div class="concept-item">
+        <h4 style="color:var(--wrong)">Negative Impacts</h4>
+        <p>Privacy erosion, job displacement, misinformation/deepfakes, cyberbullying, digital addiction, surveillance capitalism, environmental cost of data centers</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Key Ethical Concepts <span class="tag tag-key">KEY</span></div>
+    <div class="concept-grid">
+      <div class="concept-item"><h4>Digital Divide</h4><p>Unequal access to technology between wealthy/poor individuals, communities, and nations. Creates new inequalities.</p></div>
+      <div class="concept-item"><h4>Intellectual Property</h4><p>Creative works are protected by copyright. Software has licenses (open source vs. proprietary). Using without permission is illegal.</p></div>
+      <div class="concept-item"><h4>Creative Commons</h4><p>Licenses that allow creators to share works with specific conditions (e.g., attribution required, non-commercial use only).</p></div>
+      <div class="concept-item"><h4>PII (Personally Identifiable Information)</h4><p>Name, address, SSN, email, phone — data that can identify an individual. Must be protected. Breaches are serious.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Practice Questions <span class="tag tag-exam">EXAM</span></div>
+
+    <div class="quiz-card" id="imp-q1">
+      <div class="quiz-number">Q1 — Digital Divide</div>
+      <div class="quiz-q">A rural community has very limited high-speed internet access compared to urban areas. This is an example of:</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer(this,'imp-q1','B')"><span class="option-letter">A</span> A cybersecurity vulnerability</button>
+        <button class="option-btn" onclick="answer(this,'imp-q1','B')"><span class="option-letter">B</span> The digital divide</button>
+        <button class="option-btn" onclick="answer(this,'imp-q1','B')"><span class="option-letter">C</span> Intellectual property violation</button>
+        <button class="option-btn" onclick="answer(this,'imp-q1','B')"><span class="option-letter">D</span> A positive impact of computing</button>
+      </div>
+      <div class="explanation" id="exp-imp-q1">✓ Correct! The digital divide is the gap in access to technology and the internet between different groups — often urban vs. rural, or wealthy vs. poor communities.</div>
+    </div>
+
+    <div class="quiz-card" id="imp-q2">
+      <div class="quiz-number">Q2 — PII & Privacy</div>
+      <div class="quiz-q">Which of the following is an example of Personally Identifiable Information (PII)?</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer(this,'imp-q2','D')"><span class="option-letter">A</span> A user's favorite color chosen in an app</button>
+        <button class="option-btn" onclick="answer(this,'imp-q2','D')"><span class="option-letter">B</span> The number of times an app was downloaded</button>
+        <button class="option-btn" onclick="answer(this,'imp-q2','D')"><span class="option-letter">C</span> A general list of trending search terms</button>
+        <button class="option-btn" onclick="answer(this,'imp-q2','D')"><span class="option-letter">D</span> A user's home address stored in a shopping app</button>
+      </div>
+      <div class="explanation" id="exp-imp-q2">✓ Correct! A home address can uniquely identify and locate a specific person — that's PII. The other options are aggregate or non-identifying data.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CREATE TASK ===== -->
+<div class="section" id="create">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(124,110,242,0.15);">📝</div>
+    <div>
+      <div class="section-title">Create Task</div>
+      <div class="section-sub">30% of your AP score — know every requirement</div>
+    </div>
+  </div>
+
+  <div class="warn-box" style="font-size:14px;padding:1rem;">🚨 The Create Performance Task is worth 30% of your score. Every requirement below MUST be met or points are deducted.</div>
+
+  <div class="card">
+    <div class="card-title">Mandatory Requirements Checklist <span class="tag tag-key">KEY</span></div>
+    <div class="concept-grid">
+      <div class="concept-item">
+        <h4>✓ Input</h4>
+        <p>Program must accept input from the user, a file, a sensor, a web source, or another program. Document it clearly.</p>
+      </div>
+      <div class="concept-item">
+        <h4>✓ Output</h4>
+        <p>Program must produce output to the user, a file, a display, or another program. Must be meaningful.</p>
+      </div>
+      <div class="concept-item">
+        <h4>✓ List</h4>
+        <p>Must use a list (or other collection type). Must use it in a meaningful way — not just create an empty list and ignore it.</p>
+      </div>
+      <div class="concept-item">
+        <h4>✓ Function with Parameter</h4>
+        <p>Must define a procedure that has at least one parameter. The parameter must actually affect what the function does.</p>
+      </div>
+      <div class="concept-item">
+        <h4>✓ Sequencing</h4>
+        <p>Statements executed in a specific order. Every program has this.</p>
+      </div>
+      <div class="concept-item">
+        <h4>✓ Selection</h4>
+        <p>At least one IF/ELSE statement that affects the program's behavior.</p>
+      </div>
+      <div class="concept-item">
+        <h4>✓ Iteration</h4>
+        <p>At least one loop (FOR or WHILE) that runs multiple times. Must be meaningful to the task.</p>
+      </div>
+      <div class="concept-item">
+        <h4>✓ Written Response</h4>
+        <p>Describe your program's purpose, the function you wrote, and how the list manages complexity. Be specific!</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Sample Create Task Code</div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">A quiz app that demonstrates all requirements:</p>
+    <div class="code-block">
+<span class="cm">// List requirement ✓</span><br>
+questions ← [<span class="str">"2+2?"</span>, <span class="str">"3×3?"</span>, <span class="str">"10-4?"</span>]<br>
+answers ← [<span class="num">4</span>, <span class="num">9</span>, <span class="num">6</span>]<br>
+score ← <span class="num">0</span><br>
+<br>
+<span class="cm">// Function with parameter ✓</span><br>
+<span class="kw">PROCEDURE</span> <span class="fn">checkAnswer</span>(userGuess, correctAnswer) {<br>
+&nbsp;&nbsp;<span class="cm">// Selection ✓</span><br>
+&nbsp;&nbsp;<span class="kw">IF</span> (userGuess = correctAnswer) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;score ← score + <span class="num">1</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">DISPLAY</span>(<span class="str">"Correct!"</span>)<br>
+&nbsp;&nbsp;} <span class="kw">ELSE</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">DISPLAY</span>(<span class="str">"Wrong. Answer was: "</span> + correctAnswer)<br>
+&nbsp;&nbsp;}<br>
+}<br>
+<br>
+<span class="cm">// Iteration ✓</span><br>
+i ← <span class="num">1</span><br>
+<span class="kw">FOR EACH</span> q <span class="kw">IN</span> questions {<br>
+&nbsp;&nbsp;<span class="fn">DISPLAY</span>(q)<br>
+&nbsp;&nbsp;userInput ← <span class="fn">INPUT</span>()   <span class="cm">// Input ✓</span><br>
+&nbsp;&nbsp;<span class="fn">checkAnswer</span>(userInput, answers[i])<br>
+&nbsp;&nbsp;i ← i + <span class="num">1</span><br>
+}<br>
+<span class="fn">DISPLAY</span>(<span class="str">"Score: "</span> + score)  <span class="cm">// Output ✓</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Practice Questions <span class="tag tag-exam">EXAM</span></div>
+
+    <div class="quiz-card" id="crt-q1">
+      <div class="quiz-number">Q1 — Create Task Requirements</div>
+      <div class="quiz-q">A student's Create Task has a procedure with no parameters. Which requirement does this violate?</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer(this,'crt-q1','C')"><span class="option-letter">A</span> The iteration requirement</button>
+        <button class="option-btn" onclick="answer(this,'crt-q1','C')"><span class="option-letter">B</span> The input requirement</button>
+        <button class="option-btn" onclick="answer(this,'crt-q1','C')"><span class="option-letter">C</span> The function with parameter requirement</button>
+        <button class="option-btn" onclick="answer(this,'crt-q1','C')"><span class="option-letter">D</span> The output requirement</button>
+      </div>
+      <div class="explanation" id="exp-crt-q1">✓ Correct! The Create Task explicitly requires a procedure with at least one parameter. A parameter must affect the procedure's behavior — not just be listed.</div>
+    </div>
+
+    <div class="quiz-card" id="crt-q2">
+      <div class="quiz-number">Q2 — List Requirement</div>
+      <div class="quiz-q">A student creates a list in their program but never uses it. Does this satisfy the list requirement?</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer(this,'crt-q2','B')"><span class="option-letter">A</span> Yes, as long as the list is defined in the code</button>
+        <button class="option-btn" onclick="answer(this,'crt-q2','B')"><span class="option-letter">B</span> No, the list must be meaningfully used to manage complexity</button>
+        <button class="option-btn" onclick="answer(this,'crt-q2','B')"><span class="option-letter">C</span> Yes, defining a list always satisfies the requirement</button>
+        <button class="option-btn" onclick="answer(this,'crt-q2','B')"><span class="option-letter">D</span> Only if the list has more than 3 elements</button>
+      </div>
+      <div class="explanation" id="exp-crt-q2">✓ Correct! The AP rubric requires that the list is used in a meaningful way that contributes to the program's function and helps manage complexity — not just declared.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FULL QUIZ ===== -->
+<div class="section" id="quiz">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(242,110,110,0.15);">🎯</div>
+    <div>
+      <div class="section-title">Full Mixed Practice Quiz</div>
+      <div class="section-sub">15 questions across all topics — simulate real exam conditions</div>
+    </div>
+  </div>
+
+  <div class="quiz-progress">
+    <div class="progress-bar"><div class="progress-fill" id="full-progress" style="width:0%"></div></div>
+    <div class="progress-text" id="full-progress-text">0 / 15 answered</div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="quiz-card" id="fq-1">
+    <div class="quiz-number">Question 1 of 15 — Algorithms</div>
+    <div class="quiz-q">An algorithm must have which three properties?</div>
+    <div class="options">
+      <button class="option-btn" onclick="fullAnswer(this,'fq-1','B',15)"><span class="option-letter">A</span> Fast, readable, and well-commented</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-1','B',15)"><span class="option-letter">B</span> Precise, finite, and unambiguous</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-1','B',15)"><span class="option-letter">C</span> Recursive, iterative, and sequential</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-1','B',15)"><span class="option-letter">D</span> Short, efficient, and correct</button>
+    </div>
+    <div class="explanation" id="exp-fq-1">✓ An algorithm must be precise (one clear meaning per step), finite (terminates), and unambiguous (defined for all inputs). Speed and length are NOT requirements for an algorithm to be valid.</div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="quiz-card" id="fq-2">
+    <div class="quiz-number">Question 2 of 15 — Code Tracing</div>
+    <div class="quiz-q">What is the output of this code?</div>
+    <div class="quiz-code">x ← 10<br>y ← 3<br>WHILE (x > y) {<br>  x ← x - 3<br>}<br>DISPLAY(x)</div>
+    <div class="options">
+      <button class="option-btn" onclick="fullAnswer(this,'fq-2','C',15)"><span class="option-letter">A</span> 10</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-2','C',15)"><span class="option-letter">B</span> 4</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-2','C',15)"><span class="option-letter">C</span> 1</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-2','C',15)"><span class="option-letter">D</span> 3</button>
+    </div>
+    <div class="explanation" id="exp-fq-2">✓ Trace: x=10>3→x=7, x=7>3→x=4, x=4>3→x=1, x=1>3 is FALSE → stop. DISPLAY(1) → Output: 1</div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="quiz-card" id="fq-3">
+    <div class="quiz-number">Question 3 of 15 — Lists</div>
+    <div class="quiz-q">Given <code>colors ← ["red","blue","green","yellow"]</code>, what is <code>colors[LENGTH(colors)]</code>?</div>
+    <div class="options">
+      <button class="option-btn" onclick="fullAnswer(this,'fq-3','D',15)"><span class="option-letter">A</span> "red"</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-3','D',15)"><span class="option-letter">B</span> "blue"</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-3','D',15)"><span class="option-letter">C</span> "green"</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-3','D',15)"><span class="option-letter">D</span> "yellow"</button>
+    </div>
+    <div class="explanation" id="exp-fq-3">✓ LENGTH(colors) = 4. colors[4] = "yellow" (the last element). This is a common pattern for accessing the last element using 1-based indexing.</div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="quiz-card" id="fq-4">
+    <div class="quiz-number">Question 4 of 15 — Boolean Logic</div>
+    <div class="quiz-q">Given a=TRUE, b=FALSE, c=TRUE, evaluate: <code>(a OR b) AND (NOT c)</code></div>
+    <div class="options">
+      <button class="option-btn" onclick="fullAnswer(this,'fq-4','B',15)"><span class="option-letter">A</span> TRUE</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-4','B',15)"><span class="option-letter">B</span> FALSE</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-4','B',15)"><span class="option-letter">C</span> Error</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-4','B',15)"><span class="option-letter">D</span> TRUE then FALSE</button>
+    </div>
+    <div class="explanation" id="exp-fq-4">✓ (a OR b) = TRUE OR FALSE = TRUE. NOT c = NOT TRUE = FALSE. TRUE AND FALSE = FALSE.</div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="quiz-card" id="fq-5">
+    <div class="quiz-number">Question 5 of 15 — Internet</div>
+    <div class="quiz-q">Which protocol is responsible for breaking data into packets, routing them, and reassembling them at the destination?</div>
+    <div class="options">
+      <button class="option-btn" onclick="fullAnswer(this,'fq-5','B',15)"><span class="option-letter">A</span> HTTP</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-5','B',15)"><span class="option-letter">B</span> TCP/IP</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-5','B',15)"><span class="option-letter">C</span> DNS</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-5','B',15)"><span class="option-letter">D</span> SSL</button>
+    </div>
+    <div class="explanation" id="exp-fq-5">✓ TCP/IP (Transmission Control Protocol/Internet Protocol) handles packetizing data, routing packets, and reassembly. HTTP handles web page requests. DNS translates names to IPs.</div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="quiz-card" id="fq-6">
+    <div class="quiz-number">Question 6 of 15 — Compression</div>
+    <div class="quiz-q">A student saves a text document as a ZIP file, then unzips it and gets the exact original file back. This demonstrates:</div>
+    <div class="options">
+      <button class="option-btn" onclick="fullAnswer(this,'fq-6','A',15)"><span class="option-letter">A</span> Lossless compression</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-6','A',15)"><span class="option-letter">B</span> Lossy compression</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-6','A',15)"><span class="option-letter">C</span> Encryption</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-6','A',15)"><span class="option-letter">D</span> Sampling</button>
+    </div>
+    <div class="explanation" id="exp-fq-6">✓ Lossless compression allows perfect reconstruction of the original file. ZIP is lossless. JPEG/MP3 are lossy — you cannot recover the exact original.</div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="quiz-card" id="fq-7">
+    <div class="quiz-number">Question 7 of 15 — Functions</div>
+    <div class="quiz-q">What does this procedure return when called as <code>mystery(8, 3)</code>?</div>
+    <div class="quiz-code">PROCEDURE mystery(x, y) {<br>  IF (x MOD y = 0) {<br>    RETURN TRUE<br>  } ELSE {<br>    RETURN FALSE<br>  }<br>}</div>
+    <div class="options">
+      <button class="option-btn" onclick="fullAnswer(this,'fq-7','B',15)"><span class="option-letter">A</span> TRUE</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-7','B',15)"><span class="option-letter">B</span> FALSE</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-7','B',15)"><span class="option-letter">C</span> 2</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-7','B',15)"><span class="option-letter">D</span> 8</button>
+    </div>
+    <div class="explanation" id="exp-fq-7">✓ MOD gives the remainder: 8 MOD 3 = 2 (since 8 ÷ 3 = 2 remainder 2). 2 ≠ 0, so the condition is FALSE → RETURN FALSE. This function checks if x is divisible by y.</div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="quiz-card" id="fq-8">
+    <div class="quiz-number">Question 8 of 15 — Cybersecurity</div>
+    <div class="quiz-q">A user receives an email appearing to be from their bank, asking them to click a link and enter their password. This is most likely:</div>
+    <div class="options">
+      <button class="option-btn" onclick="fullAnswer(this,'fq-8','C',15)"><span class="option-letter">A</span> Malware</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-8','C',15)"><span class="option-letter">B</span> Ransomware</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-8','C',15)"><span class="option-letter">C</span> Phishing</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-8','C',15)"><span class="option-letter">D</span> A firewall breach</button>
+    </div>
+    <div class="explanation" id="exp-fq-8">✓ Phishing is disguising as a trustworthy entity to steal credentials. Malware is malicious software installed on a device. Ransomware encrypts files and demands payment.</div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="quiz-card" id="fq-9">
+    <div class="quiz-number">Question 9 of 15 — Impact</div>
+    <div class="quiz-q">Open-source software allows users to freely use, modify, and share the source code. What is a key benefit?</div>
+    <div class="options">
+      <button class="option-btn" onclick="fullAnswer(this,'fq-9','B',15)"><span class="option-letter">A</span> It generates more revenue for the developers</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-9','B',15)"><span class="option-letter">B</span> It enables collaboration and faster improvement across the global developer community</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-9','B',15)"><span class="option-letter">C</span> It is always more secure than proprietary software</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-9','B',15)"><span class="option-letter">D</span> It prevents any bugs from appearing in the code</button>
+    </div>
+    <div class="explanation" id="exp-fq-9">✓ Open-source allows anyone to read and improve the code, enabling global collaboration and rapid iteration. It doesn't guarantee security or no bugs, but transparency often helps security researchers find flaws.</div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="quiz-card" id="fq-10">
+    <div class="quiz-number">Question 10 of 15 — Abstraction</div>
+    <div class="quiz-q">A programmer uses a library function <code>translateText(text, language)</code> to translate text without knowing how it works internally. This is an example of:</div>
+    <div class="options">
+      <button class="option-btn" onclick="fullAnswer(this,'fq-10','D',15)"><span class="option-letter">A</span> Decomposition</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-10','D',15)"><span class="option-letter">B</span> An algorithm</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-10','D',15)"><span class="option-letter">C</span> Iteration</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-10','D',15)"><span class="option-letter">D</span> Abstraction</button>
+    </div>
+    <div class="explanation" id="exp-fq-10">✓ Abstraction hides the complex implementation details. You use translateText() knowing what it does (translate) without knowing how it does it (machine learning models, APIs, etc.).</div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="quiz-card" id="fq-11">
+    <div class="quiz-number">Question 11 of 15 — Binary</div>
+    <div class="quiz-q">With 4 bits, how many unique values can be represented?</div>
+    <div class="options">
+      <button class="option-btn" onclick="fullAnswer(this,'fq-11','C',15)"><span class="option-letter">A</span> 4</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-11','C',15)"><span class="option-letter">B</span> 8</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-11','C',15)"><span class="option-letter">C</span> 16</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-11','C',15)"><span class="option-letter">D</span> 32</button>
+    </div>
+    <div class="explanation" id="exp-fq-11">✓ With n bits you can represent 2ⁿ values. 2⁴ = 16 unique values (0000 through 1111, representing 0–15).</div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="quiz-card" id="fq-12">
+    <div class="quiz-number">Question 12 of 15 — Data Analysis</div>
+    <div class="quiz-q">A survey about screen time is conducted only in tech-industry offices. The results show very high average screen time. The results are likely:</div>
+    <div class="options">
+      <button class="option-btn" onclick="fullAnswer(this,'fq-12','C',15)"><span class="option-letter">A</span> Highly representative of the general population</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-12','C',15)"><span class="option-letter">B</span> Useful for making global policy</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-12','C',15)"><span class="option-letter">C</span> Biased because the sample is not representative</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-12','C',15)"><span class="option-letter">D</span> Accurate because tech workers know about technology</button>
+    </div>
+    <div class="explanation" id="exp-fq-12">✓ Sampling bias: surveying only tech workers produces results skewed toward high screen time. A representative sample must include people from many different backgrounds and occupations.</div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="quiz-card" id="fq-13">
+    <div class="quiz-number">Question 13 of 15 — Simulation</div>
+    <div class="quiz-q">Scientists use computer simulations to model the spread of a disease. Which is a key reason simulations are used instead of real-world experiments?</div>
+    <div class="options">
+      <button class="option-btn" onclick="fullAnswer(this,'fq-13','B',15)"><span class="option-letter">A</span> Simulations are always more accurate than real experiments</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-13','B',15)"><span class="option-letter">B</span> Simulations allow testing scenarios that would be dangerous, expensive, or impossible in reality</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-13','B',15)"><span class="option-letter">C</span> Simulations require no assumptions or simplifications</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-13','B',15)"><span class="option-letter">D</span> Simulations replace the need for any real-world data</button>
+    </div>
+    <div class="explanation" id="exp-fq-13">✓ Simulations allow scientists to model scenarios ethically and affordably. Deliberately spreading disease is impossible ethically — but a simulation can model it safely. Simulations still require assumptions and real-world data to validate.</div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="quiz-card" id="fq-14">
+    <div class="quiz-number">Question 14 of 15 — Undecidability</div>
+    <div class="quiz-q">Some problems cannot be solved by any algorithm in a reasonable amount of time — they are considered "computationally hard." What does this mean in practice?</div>
+    <div class="options">
+      <button class="option-btn" onclick="fullAnswer(this,'fq-14','C',15)"><span class="option-letter">A</span> No computer, no matter how powerful, can ever solve these problems</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-14','C',15)"><span class="option-letter">B</span> These problems can only be solved with quantum computers</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-14','C',15)"><span class="option-letter">C</span> Exact solutions may be impractical; heuristics are used for approximate solutions</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-14','C',15)"><span class="option-letter">D</span> These problems are errors in the program that need debugging</button>
+    </div>
+    <div class="explanation" id="exp-fq-14">✓ Computationally hard problems (like the Traveling Salesman Problem) can be solved, but exact solutions take exponential time. In practice, heuristics find good-enough solutions quickly.</div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="quiz-card" id="fq-15">
+    <div class="quiz-number">Question 15 of 15 — Create Task</div>
+    <div class="quiz-q">For the AP Create Task, which of the following lists of requirements is COMPLETE and CORRECT?</div>
+    <div class="options">
+      <button class="option-btn" onclick="fullAnswer(this,'fq-15','D',15)"><span class="option-letter">A</span> Input, output, a loop, and a variable</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-15','D',15)"><span class="option-letter">B</span> A function, a list, and a written response</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-15','D',15)"><span class="option-letter">C</span> Input, output, selection, and a function with no parameters</button>
+      <button class="option-btn" onclick="fullAnswer(this,'fq-15','D',15)"><span class="option-letter">D</span> Input, output, a list, a function with a parameter, sequencing, selection, and iteration</button>
+    </div>
+    <div class="explanation" id="exp-fq-15">✓ The full Create Task requirements are: input, output, a meaningfully used list, a procedure with at least one parameter, and code demonstrating sequencing, selection (IF), and iteration (loop). All must be present.</div>
+  </div>
+
+  <div class="score-summary" id="full-score-summary">
+    <div style="font-size:2rem;margin-bottom:0.5rem;">🎯</div>
+    <h3>Quiz Complete!</h3>
+    <div class="score-pct" id="full-score-pct">0%</div>
+    <p style="color:var(--muted)" id="full-score-msg"></p>
+    <button class="reset-btn" onclick="resetFullQuiz()">Try Again</button>
+  </div>
+</div>
+
+<!-- ===== CHEAT SHEET ===== -->
+<div class="section" id="cheatsheet">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(62,207,178,0.15);">📋</div>
+    <div>
+      <div class="section-title">Quick Reference Cheat Sheet</div>
+      <div class="section-sub">Everything you need to remember — in one place</div>
+    </div>
+  </div>
+
+  <div class="cheat-grid">
+    <div class="cheat-item">
+      <h4>Control Structures</h4>
+      <ul>
+        <li>IF/ELSE — make decisions</li>
+        <li>FOR EACH — fixed iterations</li>
+        <li>WHILE — condition-based</li>
+        <li>Infinite loop = condition never false</li>
+        <li>Off-by-one: &lt; vs &lt;=</li>
+      </ul>
+    </div>
+    <div class="cheat-item">
+      <h4>Lists (1-based!)</h4>
+      <ul>
+        <li>First element = index 1</li>
+        <li>Last = index LENGTH(list)</li>
+        <li>APPEND adds to end</li>
+        <li>INSERT adds at position</li>
+        <li>REMOVE deletes at position</li>
+      </ul>
+    </div>
+    <div class="cheat-item">
+      <h4>Boolean Logic</h4>
+      <ul>
+        <li>AND: both must be TRUE</li>
+        <li>OR: one must be TRUE</li>
+        <li>NOT: flips value</li>
+        <li>De Morgan: NOT(A AND B) = NOT A OR NOT B</li>
+        <li>De Morgan: NOT(A OR B) = NOT A AND NOT B</li>
+      </ul>
+    </div>
+    <div class="cheat-item">
+      <h4>Internet</h4>
+      <ul>
+        <li>DNS: name → IP address</li>
+        <li>TCP/IP: packet routing</li>
+        <li>HTTP/HTTPS: web traffic</li>
+        <li>Packets can take different routes</li>
+        <li>Fault tolerance = rerouting</li>
+      </ul>
+    </div>
+    <div class="cheat-item">
+      <h4>Compression</h4>
+      <ul>
+        <li>Lossless: ZIP, PNG, FLAC</li>
+        <li>Lossy: JPEG, MP3, MP4</li>
+        <li>Lossy = permanent data loss</li>
+        <li>Lossless = perfect reconstruction</li>
+        <li>Text must use lossless</li>
+      </ul>
+    </div>
+    <div class="cheat-item">
+      <h4>Cybersecurity</h4>
+      <ul>
+        <li>Phishing = fake identity tricks</li>
+        <li>Malware = harmful software</li>
+        <li>Encryption scrambles data</li>
+        <li>Public key: anyone encrypts</li>
+        <li>Private key: only owner decrypts</li>
+      </ul>
+    </div>
+    <div class="cheat-item">
+      <h4>CT Pillars</h4>
+      <ul>
+        <li>Decomposition = break apart</li>
+        <li>Patterns = find repetition</li>
+        <li>Abstraction = hide complexity</li>
+        <li>Algorithm = step-by-step plan</li>
+        <li>Heuristic = good enough, fast</li>
+      </ul>
+    </div>
+    <div class="cheat-item">
+      <h4>Create Task</h4>
+      <ul>
+        <li>Input + Output required</li>
+        <li>List used meaningfully</li>
+        <li>Procedure WITH parameter</li>
+        <li>Sequencing, selection, iteration</li>
+        <li>Written responses must be specific</li>
+      </ul>
+    </div>
+    <div class="cheat-item">
+      <h4>Data Analysis</h4>
+      <ul>
+        <li>Correlation ≠ causation</li>
+        <li>Biased sample = biased results</li>
+        <li>Metadata = data about data</li>
+        <li>Binary: n bits = 2ⁿ values</li>
+        <li>PII must be protected</li>
+      </ul>
+    </div>
+    <div class="cheat-item">
+      <h4>Impact</h4>
+      <ul>
+        <li>Digital divide = access gap</li>
+        <li>Open source = freely shareable</li>
+        <li>Copyright protects creators</li>
+        <li>Creative Commons = conditional use</li>
+        <li>Computing has + and − impacts</li>
+      </ul>
+    </div>
+    <div class="cheat-item">
+      <h4>Exam Strategy</h4>
+      <ul>
+        <li>Trace code line-by-line</li>
+        <li>Write out variable values</li>
+        <li>Eliminate clearly wrong answers</li>
+        <li>Watch for off-by-one errors</li>
+        <li>AP indexing starts at 1, not 0</li>
+      </ul>
+    </div>
+    <div class="cheat-item">
+      <h4>Common Traps</h4>
+      <ul>
+        <li>DISPLAY ≠ RETURN</li>
+        <li>Correlation ≠ causation</li>
+        <li>Abstraction ≠ vague</li>
+        <li>JPEG = lossy (not "high quality")</li>
+        <li>DNS ≠ security feature</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1rem;">
+    <div class="card-title">Exam Day Tips</div>
+    <div class="concept-grid">
+      <div class="concept-item"><h4>Code Tracing</h4><p>Write out a table: variable name | value after each line. Don't try to trace in your head — write it out.</p></div>
+      <div class="concept-item"><h4>Process of Elimination</h4><p>Even if unsure, cross out impossible answers. Two answers are usually clearly wrong; the hard part is choosing between the remaining two.</p></div>
+      <div class="concept-item"><h4>Watch for AP Vocabulary</h4><p>AP uses specific words: PROCEDURE not "function", FOR EACH not "for loop", APPEND not "push". Know both the AP terms and what they mean.</p></div>
+      <div class="concept-item"><h4>Create Task Written Response</h4><p>Be specific about YOUR code. Name your function, describe your list, explain HOW it manages complexity — not just WHAT it does.</p></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<script>
+  // Global tracking
+  let totalQ = 0, answeredQ = 0, correctQ = 0;
+  let fullAnswered = 0, fullCorrect = 0;
+  const answered = {};
+
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function answer(btn, cardId, correct) {
+    if (answered[cardId]) return;
+    answered[cardId] = true;
+
+    const card = document.getElementById(cardId);
+    const btns = card.querySelectorAll('.option-btn');
+    const letters = ['A','B','C','D'];
+    const chosen = btn.querySelector('.option-letter').textContent;
+    const isCorrect = chosen === correct;
+
+    btns.forEach((b, i) => {
+      b.disabled = true;
+      if (letters[i] === correct) b.classList.add('correct');
+      else if (b === btn && !isCorrect) b.classList.add('wrong');
+    });
+
+    const exp = document.getElementById('exp-' + cardId);
+    exp.classList.add('show');
+    exp.classList.add(isCorrect ? 'correct-exp' : 'wrong-exp');
+    if (!isCorrect) exp.textContent = '✗ Incorrect. ' + exp.textContent.replace(/^[✓✗]\s*/,'');
+    card.classList.add(isCorrect ? 'answered-correct' : 'answered-wrong');
+
+    answeredQ++;
+    if (isCorrect) correctQ++;
+    document.getElementById('global-answered').textContent = answeredQ;
+    document.getElementById('global-correct').textContent = correctQ;
+  }
+
+  function fullAnswer(btn, cardId, correct, total) {
+    if (answered[cardId]) return;
+    answered[cardId] = true;
+
+    const card = document.getElementById(cardId);
+    const btns = card.querySelectorAll('.option-btn');
+    const letters = ['A','B','C','D'];
+    const chosen = btn.querySelector('.option-letter').textContent;
+    const isCorrect = chosen === correct;
+
+    btns.forEach((b, i) => {
+      b.disabled = true;
+      if (letters[i] === correct) b.classList.add('correct');
+      else if (b === btn && !isCorrect) b.classList.add('wrong');
+    });
+
+    const exp = document.getElementById('exp-' + cardId);
+    exp.classList.add('show');
+    exp.classList.add(isCorrect ? 'correct-exp' : 'wrong-exp');
+    if (!isCorrect) exp.textContent = '✗ Incorrect. ' + exp.textContent.replace(/^[✓✗]\s*/,'');
+    card.classList.add(isCorrect ? 'answered-correct' : 'answered-wrong');
+
+    fullAnswered++;
+    if (isCorrect) fullCorrect++;
+    answeredQ++;
+    if (isCorrect) correctQ++;
+    document.getElementById('global-answered').textContent = answeredQ;
+    document.getElementById('global-correct').textContent = correctQ;
+
+    const pct = Math.round((fullAnswered / total) * 100);
+    document.getElementById('full-progress').style.width = pct + '%';
+    document.getElementById('full-progress-text').textContent = fullAnswered + ' / ' + total + ' answered';
+
+    if (fullAnswered === total) {
+      const score = Math.round((fullCorrect / total) * 100);
+      const summary = document.getElementById('full-score-summary');
+      summary.classList.add('show');
+      document.getElementById('full-score-pct').textContent = score + '%';
+      let msg = '';
+      if (score >= 90) msg = 'Excellent! You\'re ready for a 5. 🏆';
+      else if (score >= 75) msg = 'Strong performance! Review the missed questions. 📚';
+      else if (score >= 60) msg = 'Good effort. Focus on your weak topics. 💪';
+      else msg = 'Keep studying — you\'ll get there! Review each section carefully.';
+      document.getElementById('full-score-msg').textContent = fullCorrect + ' / ' + total + ' correct — ' + msg;
+      summary.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function resetFullQuiz() {
+    ['fq-1','fq-2','fq-3','fq-4','fq-5','fq-6','fq-7','fq-8','fq-9','fq-10','fq-11','fq-12','fq-13','fq-14','fq-15'].forEach(id => {
+      delete answered[id];
+      const card = document.getElementById(id);
+      card.classList.remove('answered-correct','answered-wrong');
+      card.querySelectorAll('.option-btn').forEach(b => {
+        b.disabled = false;
+        b.classList.remove('correct','wrong');
+      });
+      const exp = document.getElementById('exp-' + id);
+      exp.classList.remove('show','correct-exp','wrong-exp');
+    });
+    fullAnswered = 0; fullCorrect = 0;
+    document.getElementById('full-progress').style.width = '0%';
+    document.getElementById('full-progress-text').textContent = '0 / 15 answered';
+    document.getElementById('full-score-summary').classList.remove('show');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+</script>
+</body>
+</html>
